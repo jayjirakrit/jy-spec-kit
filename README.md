@@ -14,7 +14,7 @@ pinned, this plugin adds the orchestration, agents, hooks and per-stack profiles
 | `/jy-sdd:doctor` | `skills/doctor` | Read-only setup health check |
 | Agents | `agents/` | `business-analyst`, `solution-architect`, `team-lead`, `backend-engineer`, `frontend-engineer`, `quality-engineer` |
 | Hooks | `hooks/` | config-driven path guard, per-area lint-on-edit, post-compact context restore |
-| Templates | `templates/` | Stack-neutral defaults: `design-template.md`, `test-design-template.md` (a profile may override either) |
+| Templates | `templates/` | Stack-neutral defaults: `spec-template.md` (installed as a Spec-Kit override), `design-template.md`, `test-design-template.md` (a profile may override any of them) |
 | Profiles | `profiles/` | `fastapi-angular`, `blank` (stack facts + templates + permission baseline) |
 
 ## Install

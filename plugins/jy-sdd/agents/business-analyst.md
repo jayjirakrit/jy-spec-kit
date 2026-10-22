@@ -22,10 +22,15 @@ Read, in order:
 
 Given SPEC_FILE, FEATURE_DIR and the feature description:
 1. Extract actors, actions, business data and constraints from the description.
-2. Fill `spec.md`: user scenarios with priorities and acceptance scenarios
-   (Given/When/Then), functional requirements, edge cases, key business entities,
-   measurable success criteria, and an **Assumptions** section for every reasonable
-   default you chose.
+2. Fill `spec.md` section by section, in the template's order: business context
+   (current state, problem, desired outcome), business value, scope (in/out), user
+   stories with priorities and Given/When/Then acceptance scenarios, edge cases,
+   functional requirements (plus non-functional ones where they apply), key business
+   entities, measurable success criteria, constraints/dependencies/risks where they apply,
+   and an **Assumptions** section for every reasonable default you chose. Keep the
+   template's IDs (`US<n>`, `US<n>.AS<m>`, `EC-<n>`, `FR-###`, `NFR-###`, `SC-###`): later
+   artifacts reference them. Delete optional sections that don't apply instead of
+   leaving placeholders.
 3. Write `FEATURE_DIR/checklists/requirements.md` (spec quality checklist) and validate
    the spec against it; fix and re-validate up to 3 times. Record any item still failing
    in the checklist notes.

@@ -19,6 +19,8 @@ Run these checks and print a table `check → PASS / WARN / FAIL → fix`. Chang
    `${CLAUDE_PLUGIN_ROOT}/templates/` the profile does not override, exists in
    `.specify/templates/` (FAIL if `design-template.md` or `test-design-template.md` is missing);
    report byte-different ones as drift (WARN, show `diff` stat), not an error.
+   `.specify/templates/overrides/spec-template.md` exists (WARN if missing: specs fall back to
+   Spec-Kit's stock layout; fix with `/jy-sdd:init`); drift against the plugin/profile copy is a WARN.
 5. **Permissions**: the profile's `permissions.allow` entries are present in `.claude/settings.json`.
 6. **Git hygiene**: `.gitignore` does not blanket-ignore `.claude` or `.specify`; `.claude/` and
    `.specify/` content is tracked (`git ls-files`); `.specify/feature.json` is ignored.

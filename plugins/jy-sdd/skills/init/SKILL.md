@@ -35,11 +35,17 @@ Wires one repo to this plugin. Ownership rules:
    - Verify every area `root` exists on disk; warn if not.
 4. **Templates.** For each path in the profile's `templates`, copy it from the profile folder into
    `.specify/templates/` (ask before overwriting). Then, for each plugin default in
-   `${CLAUDE_PLUGIN_ROOT}/templates/` (`design-template.md`, `test-design-template.md`) whose
+   `${CLAUDE_PLUGIN_ROOT}/templates/` (`design-template.md`, `test-design-template.md`; not
+   `spec-template.md`, handled below) whose
    file name the profile does not supply, copy the default the same way. Then, if
    `.specify/templates/plan-template.md` lacks them, append the "API Contracts" (when
    `requireContracts`), "Design Sketches" and "Test Design" sections that point at
    `contracts/`, `design.md` and `test-design.md`.
+   Finally, copy the spec template (the profile's `templates/spec-template.md` if it supplies one,
+   else `${CLAUDE_PLUGIN_ROOT}/templates/spec-template.md`) to
+   `.specify/templates/overrides/spec-template.md` (ask before overwriting). Spec-Kit resolves
+   `overrides/` ahead of its core `spec-template.md`, so the core file stays stock and a Spec-Kit
+   upgrade can't clobber the override.
 5. **Permissions.** Merge the profile's `permissions.allow` into the repo's committed
    `.claude/settings.json` (create if needed; preserve existing entries; keep the repo's own
    `deny` rules). Plugins cannot ship permission settings, so this is the only way they reach teammates.

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- New plugin-level `templates/spec-template.md`, a more readable spec layout: metadata table,
+  business context (current state / problem / desired outcome), before/after value, in/out scope,
+  "As a … I want … so that …" user stories with Given/When/Then tables, edge-case, requirement,
+  NFR, entity and success-criteria tables, plus optional constraints, dependencies, risks and
+  stakeholders. IDs (`US<n>.AS<m>`, `EC-<n>`, `FR-###`, `SC-###`) are unchanged; `NFR-###` is new.
+- `/jy-sdd:init` installs it at `.specify/templates/overrides/spec-template.md` (Spec-Kit resolves
+  overrides before core); `/jy-sdd:doctor` warns when it is missing.
+- `business-analyst` fills the spec in the new section order and drops unused optional sections.
+
 ## 0.2.0
 
 - New `test-design.md` artifact written by the solution-architect during plan: test strategy and
