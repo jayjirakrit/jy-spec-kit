@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - New plugin-level `templates/spec-template.md`, a more readable spec layout: metadata table,
   business context (current state / problem / desired outcome), before/after value, in/out scope,
