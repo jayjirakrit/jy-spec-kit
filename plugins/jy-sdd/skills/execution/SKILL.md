@@ -54,8 +54,10 @@ Include these in the dispatch prompt, with the TC-IDs of the task and the path t
 - Behaviour added without a TC (a bug fix, an extra error path) gets a test too, reported under
   `ASSUMPTIONS / DEVIATIONS`. A TC that is untestable as written goes under `OPEN QUESTIONS`;
   never drop it silently.
-- **Route each task by file path** using `.sdd.config.json` `areas[].root`:
-  - All target files under one area's `root` → dispatch the engineer matching that area's `role`
+- **Route each task by file path** using `.sdd.config.json` `areas[].root`. Areas may share a
+  `root`: a file belongs to the area whose `include` globs (relative to `root`) match it, else to
+  the area on that root without `include`:
+  - All target files in one area → dispatch the engineer matching that area's `role`
     (`Agent`, `subagent_type: backend-engineer` for `role: backend`, `frontend-engineer` for
     `role: frontend`) with `AREA_ID: <id>`, FEATURE_DIR and the task(s). A `role` that is neither →
     dispatch `team-lead` instead.

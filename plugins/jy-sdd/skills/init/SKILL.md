@@ -36,7 +36,9 @@ Wires one repo to this plugin. Ownership rules:
    profiles of the same role (e.g. two frontends): ask for a distinct `id` and `root` for each.
 3. **Config.** Build the area list: for each chosen area profile take its `area` object, set
    `"profile"` to its path (e.g. `backend/fastapi`) and `"knowledge"` to
-   `.specify/knowledge/<area id>.md`; let the user override `id`, `root` and `tag`. Take
+   `.specify/knowledge/<area id>.md`; let the user override `id`, `root` and `tag`. Copy `include`
+   as is (areas sharing a root, e.g. a framework whose backend and frontend live in one module tree).
+   Ask the user to replace any `<placeholder>` left in gate or lint commands (e.g. `<module>`, `<db>`). Take
    top-level fields from defaults: `commitTags` `["ADD","IMP","DOCS"]`, `protected` `[]`, and
    `requireContracts` `true` when there is more than one area, else `false`.
    If `.sdd.config.json` exists, show a diff against the result and ask before changing anything.

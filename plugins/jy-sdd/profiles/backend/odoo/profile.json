@@ -1,0 +1,17 @@
+{
+  "kind": "area",
+  "description": "Odoo 18.0 server framework backend (Python): addon modules with ORM models, XML views, security, controllers. Pairs with frontend/odoo-owl in the same addons tree.",
+  "area": {
+    "id": "backend",
+    "root": "addons/",
+    "role": "backend",
+    "tag": "BE",
+    "protected": [],
+    "gates": ["python odoo-bin -d <db> -u <module> --test-enable --test-tags /<module> --stop-after-init"]
+  },
+  "permissions": {
+    "allow": ["Bash(python odoo-bin:*)", "Bash(./odoo-bin:*)"]
+  },
+  "knowledge": "knowledge.md",
+  "constitutionNotes": "Subsection for this area: Odoo 18.0 and edition (Community/Enterprise), custom addons path (the area root), module naming/prefix, dependency rules between modules, security conventions (groups, access CSV, record rules), reference module, gates (replace <db>/<module> with the real test database and module), verification (install/update the module and exercise the feature in the running server)."
+}

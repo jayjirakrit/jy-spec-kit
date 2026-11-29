@@ -35,7 +35,11 @@ export function matchesAny(rel, globs = []) {
   return globs.some((g) => globToRegExp(g).test(rel));
 }
 
-// The area whose root contains `rel`, or undefined.
+// The area whose root contains `rel`, or undefined. Areas may share a root (code of several
+// roles in one folder tree): an area with `include` globs (relative to its root) claims the files
+// they match; an area without `include` takes the rest.
 export function areaOf(cfg, rel) {
-  return (cfg.areas || []).find((a) => rel.startsWith(a.root.replace(/\/?$/, '/')));
+  const inRoot = (cfg.areas || []).filter((a) => rel.startsWith(a.root.replace(/\/?$/, '/')));
+  const sub = (a) => rel.slice(a.root.replace(/\/?$/, '/').length);
+  return inRoot.find((a) => a.include?.length && matchesAny(sub(a), a.include)) ?? inRoot.find((a) => !a.include?.length);
 }

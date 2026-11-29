@@ -10,7 +10,8 @@ Run these checks and print a table `check → PASS / WARN / FAIL → fix`. Chang
    `speckit_version` is not a `.dev` build (WARN if it is). Stock skills `speckit-specify`,
    `-clarify`, `-plan`, `-tasks`, `-analyze`, `-implement`, `-converge` exist in `.claude/skills/`.
 2. **Config**: `.sdd.config.json` parses; every area has `id`, `root`, `tag`; ids are unique; every
-   `root` exists on disk; `lint.command` (if present) has `{file}` or is intentionally fileless.
+   `root` exists on disk; two areas share a `root` only if at most one lacks `include` (FAIL otherwise:
+   files could not be routed); `lint.command` (if present) has `{file}` or is intentionally fileless.
    `frameworkVersion` major matches the installed plugin's major (WARN on minor/patch drift,
    FAIL on major drift, pointing at the plugin's `docs/MIGRATION.md`).
 3. **Constitution**: `.specify/memory/constitution.md` has a Technology Standards section with a
