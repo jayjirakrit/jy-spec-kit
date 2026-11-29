@@ -15,7 +15,7 @@ pinned, this plugin adds the orchestration, agents, hooks and per-stack profiles
 | Agents | `agents/` | `business-analyst`, `solution-architect`, `team-lead`, `backend-engineer`, `frontend-engineer`, `quality-engineer` |
 | Hooks | `hooks/` | config-driven path guard, per-area lint-on-edit, post-compact context restore |
 | Templates | `templates/` | Stack-neutral defaults: `spec-template.md` (installed as a Spec-Kit override), `design-template.md`, `test-design-template.md` (a profile may override any of them) |
-| Profiles | `profiles/` | Per-area `backend/fastapi`, `frontend/angular`, `frontend/react` (gates, lint, permissions, `knowledge.md`); `blank` |
+| Profiles | `profiles/` | Per-area `backend/fastapi`, `frontend/angular`, `frontend/react`, `backend/odoo` + `frontend/odoo-owl` (gates, lint, permissions, `knowledge.md`); `blank` |
 
 ## Install
 
@@ -42,7 +42,7 @@ Three layers, strictly separated:
 ```jsonc
 {
   "profile": "custom",
-  "frameworkVersion": "0.3.0",
+  "frameworkVersion": "0.4.0",
   "requireContracts": true,
   "commitTags": ["ADD", "IMP", "DOCS"],
   "protected": [{ "glob": "backend/data/*.xlsx", "reason": "Deployed template, edit by hand." }],
@@ -70,7 +70,7 @@ Create `plugins/jy-sdd/profiles/<backend|frontend>/<framework>/` with:
 
 Nothing else changes.
 
-## Status: v0.3.0 (untested skeleton)
+## Status: v0.4.0 (untested skeleton)
 
 Extracted from the Serichai web portal's local setup. **Not yet run end to end.** Known gaps:
 

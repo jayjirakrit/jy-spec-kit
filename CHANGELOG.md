@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+- New profiles, targeting Odoo 18.0, `backend/odoo` (Odoo server framework: ORM, security, views, controllers, tests) and
+  `frontend/odoo-owl` (OWL components, services, registries, QWeb, asset bundles, tours), each with a
+  `knowledge.md`. They share the `addons/` tree, so gates carry `<db>` / `<module>` placeholders that
+  `/jy-sdd:init` asks the user to fill in.
+- Areas may now share a `root`: optional `include` globs (relative to `root`) route files to an area, and
+  the area without `include` takes the rest. `hooks/config.mjs` `areaOf`, `/jy-sdd:execution` routing and
+  `/jy-sdd:doctor` honour it. Existing configs are unaffected.
+
 ## 0.3.0
 
 - Profiles are now per area and composable: `profiles/backend/fastapi`, `profiles/frontend/angular`,
