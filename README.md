@@ -15,7 +15,7 @@ pinned, this plugin adds the orchestration, agents, hooks and per-stack profiles
 | Agents | `agents/` | `business-analyst`, `solution-architect`, `team-lead`, `backend-engineer`, `frontend-engineer`, `quality-engineer` |
 | Hooks | `hooks/` | config-driven path guard, per-area lint-on-edit, post-compact context restore |
 | Templates | `templates/` | Stack-neutral defaults: `spec-template.md` (installed as a Spec-Kit override), `design-template.md`, `test-design-template.md` (a profile may override any of them) |
-| Profiles | `profiles/` | `fastapi-angular`, `blank` (stack facts + templates + permission baseline) |
+| Profiles | `profiles/` | Per-area `backend/fastapi`, `frontend/angular`, `frontend/react` (gates, lint, permissions, `knowledge.md`); `blank` |
 
 ## Install
 
@@ -34,19 +34,23 @@ To pin the plugin for the whole team, commit it in the repo's `.claude/settings.
 Three layers, strictly separated:
 
 1. **Core** (`agents/`, `skills/`, `hooks/`): no stack words. `/jy-sdd:doctor` greps for them.
-2. **Profile** (`profiles/<name>/`): templates, default areas, lint/gate commands, permissions.
-3. **Repo config** (`.sdd.config.json`, repo-owned): any number of `areas`.
+2. **Profiles** (`profiles/<role>/<framework>/`): one per area: gates, lint, permissions and a
+   `knowledge.md` of framework idioms. Pick a backend and a frontend independently.
+3. **Repo config** (`.sdd.config.json`, repo-owned): any number of `areas`; each may point at its
+   own copy of the knowledge file (`.specify/knowledge/<area id>.md`), which the team can edit.
 
 ```jsonc
 {
-  "profile": "fastapi-angular",
-  "frameworkVersion": "0.2.1",
+  "profile": "custom",
+  "frameworkVersion": "0.3.0",
   "requireContracts": true,
   "commitTags": ["ADD", "IMP", "DOCS"],
   "protected": [{ "glob": "backend/data/*.xlsx", "reason": "Deployed template, edit by hand." }],
   "areas": [
-    { "id": "backend", "root": "backend/", "role": "backend", "tag": "BE", "gates": ["pytest"] },
+    { "id": "backend", "root": "backend/", "role": "backend", "tag": "BE", "gates": ["pytest"],
+      "profile": "backend/fastapi", "knowledge": ".specify/knowledge/backend.md" },
     { "id": "frontend", "root": "frontend/", "role": "frontend", "tag": "FE",
+      "profile": "frontend/angular", "knowledge": ".specify/knowledge/frontend.md",
       "lint": { "match": "src/**/*.{ts,html}", "requires": "node_modules/eslint/bin/eslint.js",
                 "command": ["node", "node_modules/eslint/bin/eslint.js", "--fix", "{file}"] } }
   ]
@@ -55,18 +59,25 @@ Three layers, strictly separated:
 
 Domain rules (calendars, currencies, language) belong in the repo's constitution, never in the core.
 
-## Adding a stack profile
+## Adding a framework profile
 
-Create `plugins/jy-sdd/profiles/<name>/profile.json` with `config` (areas, gates, lint), `permissions.allow`,
-`templates` (files under `profiles/<name>/templates/`) and `constitutionNotes`. Nothing else changes.
+Create `plugins/jy-sdd/profiles/<backend|frontend>/<framework>/` with:
 
-## Status: v0.2.1 (untested skeleton)
+- `profile.json`: `kind: "area"`, `description`, `area` (id, root, role, tag, gates, optional lint/verify),
+  `permissions.allow`, `knowledge: "knowledge.md"`, `constitutionNotes`, optional `templates`.
+- `knowledge.md`: structure, idioms, pitfalls, testing, verification beyond unit tests, and the
+  language/shape of `design.md` snippets for that framework.
+
+Nothing else changes.
+
+## Status: v0.3.0 (untested skeleton)
 
 Extracted from the Serichai web portal's local setup. **Not yet run end to end.** Known gaps:
 
 - Plugin skill/hook loading and `${CLAUDE_PLUGIN_ROOT}` expansion not yet verified in a live install.
-- `contracts-template.md` exists only in the `fastapi-angular` profile; a generic one is still to be
-  written. `design-template.md` and `test-design-template.md` have plugin-level defaults.
+- The `knowledge.md` files are initial drafts from general framework practice; review them against
+  your real versions and conventions. The React profile assumes Vitest (`npm test -- --run`).
+- Profile composition in `/jy-sdd:init` is described in the skill but not yet exercised end to end.
 - Stock Spec-Kit's own scripts are PowerShell or bash depending on `specify init --script`; the plugin
   only picks the matching one. Mixed Windows + macOS/Linux teams should choose `sh` under WSL/Git Bash or
   commit both script sets.

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.0
+
+- Profiles are now per area and composable: `profiles/backend/fastapi`, `profiles/frontend/angular`,
+  `profiles/frontend/react`. `/jy-sdd:init` asks for a backend and a frontend profile separately, so
+  FastAPI pairs with Angular or React (or either alone, or several areas of one role).
+- The monolithic `fastapi-angular` profile is removed; pick `backend/fastapi` + `frontend/angular` instead. `blank` is unchanged in use.
+- Each area profile ships a `knowledge.md` (framework idioms, pitfalls, testing, verification, design
+  snippet style). `/jy-sdd:init` copies it to `.specify/knowledge/<area id>.md` and records the path in
+  the area's new optional `knowledge` field; engineers, `solution-architect` and `team-lead` read it.
+  The repo owns the copy and can edit it.
+- `templates/contracts-template.md` is now a stack-neutral plugin default (was `fastapi-angular` only);
+  that profile's own design template is dropped in favour of the plugin default.
+- `/jy-sdd:doctor` checks that each area's knowledge file exists; the stack-word check also covers `templates/`.
+- Existing `.sdd.config.json` files keep working unchanged.
+
 ## 0.2.1
 
 - New plugin-level `templates/spec-template.md`, a more readable spec layout: metadata table,

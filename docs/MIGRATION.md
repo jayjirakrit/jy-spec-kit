@@ -13,3 +13,12 @@
 ## Between plugin versions
 
 No breaking changes yet (0.x). Major bumps will list required `.sdd.config.json` changes here.
+
+### 0.2.x → 0.3.0 (optional)
+
+Existing configs keep working. To get framework knowledge for an area that predates it, re-run
+`/jy-sdd:init backend/fastapi frontend/angular`: it adds
+`"profile"` and `"knowledge"` to each area and installs `.specify/knowledge/<area id>.md`. To switch
+the frontend to React, change the `frontend` area's gates/lint/`knowledge` or re-run init with
+`frontend/react`. If your repo relied on the old `fastapi-angular` profile's design template, its per-area
+snippet guidance now lives in each `knowledge.md`.
