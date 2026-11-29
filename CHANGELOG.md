@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1
+
+- Skill descriptions are now one line starting "Use when …"; the detail they held moved to the top of
+  each skill body. Descriptions no longer contain characters that strict YAML readers reject.
+- All four skills share one layout (purpose, input, rules/preconditions, numbered steps, completion
+  report, Done When checklist). `/jy-sdd:elaboration` steps are numbered 0-8; `/jy-sdd:execution`'s
+  review gate is named GATE 3, matching the docs.
+- `/jy-sdd:execution`: area routing, dependency and report-block rules moved from the engineer
+  Testing Rules into the coordinator's Dispatch Rules.
+- `/jy-sdd:init` suggests `[IMP]` for the setup commit (was `[IMP][DOC]`, not a configured tag).
+- Spec: `specs/001-standardize-skill-metadata/spec.md`.
+
 ## 0.4.0
 
 - New profiles, targeting Odoo 18.0, `backend/odoo` (Odoo server framework: ORM, security, views, controllers, tests) and

@@ -42,7 +42,7 @@ Three layers, strictly separated:
 ```jsonc
 {
   "profile": "custom",
-  "frameworkVersion": "0.4.0",
+  "frameworkVersion": "0.4.1",
   "requireContracts": true,
   "commitTags": ["ADD", "IMP", "DOCS"],
   "protected": [{ "glob": "backend/data/*.xlsx", "reason": "Deployed template, edit by hand." }],
@@ -70,7 +70,7 @@ Create `plugins/jy-sdd/profiles/<backend|frontend>/<framework>/` with:
 
 Nothing else changes.
 
-## Status: v0.4.0 (untested skeleton)
+## Status: v0.4.1 (untested skeleton)
 
 Extracted from the Serichai web portal's local setup. **Not yet run end to end.** Known gaps:
 
