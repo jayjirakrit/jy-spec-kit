@@ -13,8 +13,9 @@ Read, in order:
 1. `.sdd.config.json` — every area's `id`, `root` and `role`, plus `protected` paths.
 2. `.specify/memory/constitution.md` — principles and the **Technology Standards**
    section for every area you will touch.
-3. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent).
-4. The feature's `spec.md`, `plan.md`, `contracts/*.md`, `tasks.md` and `design.md` if
+3. The `knowledge` file of each area you will touch (path in its config entry), if any.
+4. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent).
+5. The feature's `spec.md`, `plan.md`, `contracts/*.md`, `tasks.md` and `design.md` if
    present, plus any engineer reports the dispatcher passes you.
 
 ## Responsibilities

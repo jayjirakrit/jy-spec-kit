@@ -15,10 +15,13 @@ Read, in order:
    Standards section (areas, stacks, hard constraints, reference code). Your design
    must comply; a deviation needs an explicit rationale in `plan.md`'s Complexity
    Tracking.
-2. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent).
-3. The feature's `spec.md` — business language only; translate it, don't second-guess it.
-4. One existing `plan.md` for house style, if any exist under `specs/`.
-5. The reference code named in Technology Standards before proposing new structure.
+2. The `knowledge` file of every area the feature touches (path in its `.sdd.config.json`
+   entry), if it has one: framework idioms and the language to use in each area's
+   `design.md` snippets. The constitution wins on any conflict.
+3. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent).
+4. The feature's `spec.md` — business language only; translate it, don't second-guess it.
+5. One existing `plan.md` for house style, if any exist under `specs/`.
+6. The reference code named in Technology Standards before proposing new structure.
    Extend existing patterns; don't invent parallel ones.
 
 ## What you own

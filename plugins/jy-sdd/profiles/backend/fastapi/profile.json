@@ -1,0 +1,17 @@
+{
+  "kind": "area",
+  "description": "FastAPI (Python) backend: routers → services, Pydantic schemas, pytest.",
+  "area": {
+    "id": "backend",
+    "root": "backend/",
+    "role": "backend",
+    "tag": "BE",
+    "protected": [],
+    "gates": ["pytest"]
+  },
+  "permissions": {
+    "allow": ["Bash(pytest:*)", "Bash(python -m pytest:*)"]
+  },
+  "knowledge": "knowledge.md",
+  "constitutionNotes": "Subsection for this area: path, Python and FastAPI/Pydantic versions, layering (router → service → persistence), error and naming conventions, reference router/service/test, gates (pytest), verification (exercise the running service)."
+}

@@ -15,12 +15,15 @@ Read, in order:
 2. `.specify/memory/constitution.md` — the **Technology Standards** section, the
    subsection for your area: stack, hard constraints, reference code, quality gates.
    These are binding. If it is missing, stop and report it instead of guessing a stack.
-3. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent) for run
+3. Your area's `knowledge` file (the path in its config entry), if it has one: framework
+   idioms, pitfalls, testing and verification guidance. Apply it, but the constitution and
+   the area's reference code win on any conflict.
+4. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent) for run
    commands and day-to-day conventions.
-4. The feature's `plan.md` and `contracts/*.md` — the source of truth for what to build;
+5. The feature's `plan.md` and `contracts/*.md` — the source of truth for what to build;
    don't invent endpoints, schemas, events or fields not documented there. Read
    `design.md` if present: it is the intended direction; report any deviation.
-5. The area's reference code named in Technology Standards, and existing tests, to match
+6. The area's reference code named in Technology Standards, and existing tests, to match
    the established pattern.
 
 ## Responsibilities

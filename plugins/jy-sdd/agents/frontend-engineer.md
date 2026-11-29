@@ -16,12 +16,15 @@ Read, in order:
    subsection for your area: stack, hard constraints, reference code, quality gates and
    verification method. These are binding. If it is missing, stop and report it instead
    of guessing a stack.
-3. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent) for run
+3. Your area's `knowledge` file (the path in its config entry), if it has one: framework
+   idioms, pitfalls, testing and verification guidance. Apply it, but the constitution and
+   the area's reference code win on any conflict.
+4. The repo's agent/project guide (`CLAUDE.md`, `AGENTS.md` or equivalent) for run
    commands and day-to-day conventions.
-4. The feature's `plan.md` and `contracts/*.md` — the source of truth for what to build;
+5. The feature's `plan.md` and `contracts/*.md` — the source of truth for what to build;
    don't invent endpoints or payload shapes not documented there. Read `design.md` if
    present: it is the intended direction; report any deviation.
-5. The area's reference code and design tokens/styles named in Technology Standards
+6. The area's reference code and design tokens/styles named in Technology Standards
    before introducing any new pattern or literal value.
 
 ## Responsibilities

@@ -1,0 +1,27 @@
+{
+  "kind": "area",
+  "description": "React SPA frontend (TypeScript): function components, hooks, ESLint, Vitest + Testing Library.",
+  "area": {
+    "id": "frontend",
+    "root": "frontend/",
+    "role": "frontend",
+    "tag": "FE",
+    "verify": "browser walkthrough",
+    "gates": ["npm run lint", "npm run build", "npm test -- --run"],
+    "lint": {
+      "match": "src/**/*.{ts,tsx}",
+      "cwd": ".",
+      "requires": "node_modules/eslint/bin/eslint.js",
+      "command": ["node", "node_modules/eslint/bin/eslint.js", "--fix", "--cache", "--cache-location", "node_modules/.cache/eslint/", "{file}"]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm test:*)"
+    ]
+  },
+  "knowledge": "knowledge.md",
+  "constitutionNotes": "Subsection for this area: path, React/TypeScript/bundler versions, state and data-fetching conventions, design tokens and shared UI, reference feature, gates (lint, build, test; the default assumes Vitest, change `--run` for Jest), verification (browser walkthrough)."
+}

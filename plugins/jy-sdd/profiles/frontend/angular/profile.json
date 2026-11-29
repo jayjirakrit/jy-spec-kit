@@ -1,0 +1,30 @@
+{
+  "kind": "area",
+  "description": "Angular SPA frontend: standalone components, signals, HttpClient services, ESLint.",
+  "area": {
+    "id": "frontend",
+    "root": "frontend/",
+    "role": "frontend",
+    "tag": "FE",
+    "verify": "browser walkthrough",
+    "gates": ["npm run lint", "npm run build", "npm test -- --watch=false"],
+    "lint": {
+      "match": "src/**/*.{ts,html}",
+      "cwd": ".",
+      "requires": "node_modules/eslint/bin/eslint.js",
+      "command": ["node", "node_modules/eslint/bin/eslint.js", "--fix", "--cache", "--cache-location", "node_modules/.cache/eslint/", "{file}"]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm test:*)",
+      "Bash(npx ng lint:*)",
+      "Bash(npx ng build:*)",
+      "Bash(npx ng test:*)"
+    ]
+  },
+  "knowledge": "knowledge.md",
+  "constitutionNotes": "Subsection for this area: path, Angular and TypeScript versions, component/state conventions, design tokens and shared UI, reference feature, gates (lint, build, test), verification (browser walkthrough)."
+}
