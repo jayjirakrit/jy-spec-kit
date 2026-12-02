@@ -1,8 +1,34 @@
 # Changelog
 
-## Unreleased
+## 0.4.2
 
 - New `/jy-sdd:intent`: interviews the user as a design tree (rounds of numbered questions with recommended answers; repo facts found by sub-agents) and writes a confirmed, business-only `intent.md` into the feature directory, then hands off to `/jy-sdd:elaboration` or `/speckit-specify`.
+- `backend/odoo` and `frontend/odoo-owl` now target **Odoo 19.0** (were 18.0). The backend knowledge
+  file has a "19.0 specifics" section: `models.Constraint` / `models.Index` / `models.UniqueIndex`
+  instead of `_sql_constraints`, the `Domain` API instead of `odoo.osv`, `self.env.cr/context/uid`
+  instead of `record._cr/_context/_uid`, `_read_group` / `formatted_read_group` instead of
+  `read_group`, `@api.private`, `type="jsonrpc"` controllers, the JSON-2 external API, demo data no
+  longer loaded by default, and `res.users.group_ids`. The frontend file covers `jsonrpc` routes,
+  demo data in tests and the tour step format.
+- Both Odoo knowledge files gained best practices drawn from a 19.0 core source review. Backend:
+  inheritance patterns, field attributes and translated-field domains, `check_access` /
+  `has_access`, `@api.readonly`, request retries and `cr.postcommit` for side effects, cron
+  batching, global-vs-group record rules, `ormcache` keys, reports and test helpers. Frontend: asset
+  bundles, an extension ladder (`js_class` before `patch()`), `webRead`/`webSearchRead` with a
+  specification, field-widget and service conventions, arch fields read by JS, and Hoot helpers.
+- `frontend/angular` now targets **Angular 22** (some rules also apply from v20): strict TypeScript,
+  no `standalone: true` / explicit `OnPush` where they are defaults, `input()` / `output()` /
+  `model()`, `host` instead of `@HostBinding` / `@HostListener`, `linkedSignal()`, native control
+  flow, class/style bindings instead of `ngClass` / `ngStyle`, no `CommonModule`,
+  `NgOptimizedImage`, Signal Forms, `@Service`, and AXE / WCAG AA as a hard requirement.
+- `backend/fastapi` now targets **Pydantic v2, SQLAlchemy 2.0 and Python 3.11+**, with practices from
+  zhanymkanov/fastapi-best-practices: domain-package layout under `src/`, a shared base schema,
+  per-domain `BaseSettings`, validation and ownership checks as chained dependencies, async vs sync
+  route rules and `run_in_threadpool`, `BackgroundTasks` vs a task queue, hidden docs outside
+  allowed environments, SQL-first queries, constraint naming conventions, dated Alembic migration
+  names, table naming, async `httpx` tests from day one, and ruff.
+- Repos already set up on 18.0 keep their own `.specify/knowledge/` copies; `/jy-sdd:doctor` reports
+  the difference as drift (INFO). Re-run `/jy-sdd:init` only after upgrading to 19.0.
 
 ## 0.4.1
 

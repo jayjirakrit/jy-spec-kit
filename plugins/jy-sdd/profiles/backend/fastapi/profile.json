@@ -1,6 +1,6 @@
 {
   "kind": "area",
-  "description": "FastAPI (Python) backend: routers → services, Pydantic schemas, pytest.",
+  "description": "FastAPI backend (Pydantic v2, SQLAlchemy 2.0, Python 3.11+): domain packages, routers → services, validating dependencies, async pytest, ruff.",
   "area": {
     "id": "backend",
     "root": "backend/",

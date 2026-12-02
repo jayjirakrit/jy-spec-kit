@@ -1,6 +1,6 @@
 {
   "kind": "area",
-  "description": "Odoo 18.0 web client frontend: OWL 2 components, services, registries and QWeb templates under each addon's static/src. Shares the addons tree with backend/odoo.",
+  "description": "Odoo 19.0 web client frontend: OWL 2 components, services, registries and QWeb templates under each addon's static/src. Shares the addons tree with backend/odoo.",
   "area": {
     "id": "frontend",
     "root": "addons/",
@@ -20,5 +20,5 @@
     "allow": ["Bash(npx eslint:*)"]
   },
   "knowledge": "knowledge.md",
-  "constitutionNotes": "Subsection for this area: Odoo 18.0 (Owl 2, Hoot), where eslint and its config live (the lint hook assumes node_modules under the area root; change `lint.cwd` otherwise), asset bundle conventions, reference component, gates (replace <module>; add the Hoot test command your repo uses), verification (browser walkthrough in the running Odoo web client, in debug mode)."
+  "constitutionNotes": "Subsection for this area: Odoo 19.0 (Owl 2, Hoot), where eslint and its config live (the lint hook assumes node_modules under the area root; change `lint.cwd` otherwise), asset bundle conventions, reference component, gates (replace <module>; add the Hoot test command your repo uses), verification (browser walkthrough in the running Odoo web client, in debug mode)."
 }

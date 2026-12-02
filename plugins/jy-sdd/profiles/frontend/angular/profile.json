@@ -1,6 +1,6 @@
 {
   "kind": "area",
-  "description": "Angular SPA frontend: standalone components, signals, HttpClient services, ESLint.",
+  "description": "Angular 22 SPA frontend: standalone components, signals, input()/output(), Signal Forms, HttpClient services, ESLint, AXE/WCAG AA.",
   "area": {
     "id": "frontend",
     "root": "frontend/",
@@ -26,5 +26,5 @@
     ]
   },
   "knowledge": "knowledge.md",
-  "constitutionNotes": "Subsection for this area: path, Angular and TypeScript versions, component/state conventions, design tokens and shared UI, reference feature, gates (lint, build, test), verification (browser walkthrough)."
+  "constitutionNotes": "Subsection for this area: path, Angular (profile targets 22) and TypeScript versions, component/state conventions, design tokens and shared UI, reference feature, gates (lint, build, test), verification (browser walkthrough)."
 }
