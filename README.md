@@ -9,6 +9,7 @@ pinned, this plugin adds the orchestration, agents, hooks and per-stack profiles
 | Piece | Where | Purpose |
 |---|---|---|
 | `/jy-sdd:init` | `skills/init` | Wire a repo: Spec-Kit, profile, `.sdd.config.json`, templates, permissions |
+| `/jy-sdd:intent` | `skills/intent` | Grill a rough idea into a confirmed `intent.md` brief (business language only) before the spec is written |
 | `/jy-sdd:elaboration` | `skills/elaboration` | specify → clarify → **gate** → plan (+`design.md`, `test-design.md`) → **gate** → tasks (tests first) → analyze |
 | `/jy-sdd:execution` | `skills/execution` | implement ⇄ converge → quality review ∥ `/code-review` → **gate** → optional commit |
 | `/jy-sdd:doctor` | `skills/doctor` | Read-only setup health check |
@@ -24,7 +25,7 @@ pinned, this plugin adds the orchestration, agents, hooks and per-stack profiles
 /plugin install jy-sdd@jy-spec-kit
 ```
 
-Then, in the target repo: `/jy-sdd:init` → `/jy-sdd:doctor` → `/jy-sdd:elaboration "<feature>"` → `/jy-sdd:execution`.
+Then, in the target repo: `/jy-sdd:init` → `/jy-sdd:doctor` → `/jy-sdd:intent "<idea>"` → `/jy-sdd:elaboration "<feature>"` → `/jy-sdd:execution`.
 
 To pin the plugin for the whole team, commit it in the repo's `.claude/settings.json`
 (`extraKnownMarketplaces` + `enabledPlugins`) so cloning prompts the install.

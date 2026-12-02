@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New `/jy-sdd:intent`: interviews the user as a design tree (rounds of numbered questions with recommended answers; repo facts found by sub-agents) and writes a confirmed, business-only `intent.md` into the feature directory, then hands off to `/jy-sdd:elaboration` or `/speckit-specify`.
+
 ## 0.4.1
 
 - Skill descriptions are now one line starting "Use when …"; the detail they held moved to the top of
