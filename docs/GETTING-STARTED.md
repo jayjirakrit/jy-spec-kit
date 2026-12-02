@@ -106,7 +106,7 @@ missing artifact: no `plan.md` → GATE 1, no `tasks.md` → GATE 2, `tasks.md` 
 ```jsonc
 {
   "profile": "custom",
-  "frameworkVersion": "0.2.1",
+  "frameworkVersion": "0.4.2",
   "requireContracts": true,
   "commitTags": ["ADD", "IMP", "DOCS"],
   "protected": [{ "glob": "backend/data/*.xlsx", "reason": "Deployed template, edit by hand." }],
